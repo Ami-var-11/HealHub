@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HealHub - Disease & Specialists</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", Arial;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+      }
+      .header {
+        background-color: #79e082;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 3.5em;
+        color: #fff;
+      }
+      .header p {
+        font-style: italic;
+        color: #fdfdfd;
+        margin-top: 8px;
+        font-size: 2em;
+      }
+      .disease-section {
+        max-width: 900px;
+        margin: auto;
+      }
+      .buttons {
+        margin: 30px 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+      }
+      button {
+        padding: 12px 24px;
+        background-color: #6ada82;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      }
+      button:hover {
+        background-color: #4fcf6d;
+        transform: scale(1.05);
+      }
+      #specialists-container {
+        background-color: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        margin-bottom: 40px;
+      }
+      .doctor-card {
+        padding: 15px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        background-color: #f9f9f9;
+        transition: 0.3s ease;
+      }
+      .doctor-card:hover {
+        background-color: #eefbe9;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      }
+      .appointment-btn {
+        display: inline-block;
+        padding: 12px 24px;
+        margin-top: 10px;
+        background-color: #6ada82;
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: background-color 0.3s ease;
+      }
+      .appointment-btn:hover {
+        background-color: #4fcf6d;
+      }
+      @media (max-width: 600px) {
+        .buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+        button {
+          width: 90%;
+        }
+        #specialists-container {
+          padding: 15px;
+        }
+      }
+    </style>
+    <script>
+      function showSpecialists(disease) {
+        const container = document.getElementById("specialists-container");
+        container.innerHTML = `
+          <h3>Specialists for ${disease}</h3>
+          <div class='doctor-card'>
+            <p>Dr. A - Expert in ${disease}</p>
+            <p>Education: XYZ University</p>
+            <p>Experience: 15+ years</p>
+            <p>Surgeries Done: 500+</p>
+            <p>Location: City, Country</p>
+            <a href="/appointments/book/?doctor_id=1" class="appointment-btn">Get Appointment</a>
+          </div>
+          <div class='doctor-card'>
+            <p>Dr. B - 10+ years treating ${disease}</p>
+            <p>Education: ABC University</p>
+            <p>Experience: 10+ years</p>
+            <p>Surgeries Done: 200+</p>
+            <p>Location: City, Country</p>
+            <a href="/appointments/book/?doctor_id=2" class="appointment-btn">Get Appointment</a>
+          </div>
+        `;
+      }
+    </script>
+  </head>
+  <body>
+    <div class="header">
+      <h1>HealHub</h1>
+      <p>Find. Connect. Heal.</p>
+    </div>
+
+    <div class="disease-section">
+      <h1>Explore Conditions & Connect with Experts</h1>
+
+      <div class="buttons">
+        <button onclick="showSpecialists('Diabetes')">🩸 Diabetes</button>
+        <button onclick="showSpecialists('Heart Disease')">
+          ❤️ Heart Disease
+        </button>
+        <button onclick="showSpecialists('Asthma')">🌬️ Asthma</button>
+        <button onclick="showSpecialists('Skin Allergy')">
+          🌿 Skin Allergy
+        </button>
+      </div>
+
+      <div id="specialists-container">
+        <p><em>Click a disease to see the specialists.</em></p>
+      </div>
+    </div>
+  </body>
+</html>

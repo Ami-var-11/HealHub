@@ -1,0 +1,119 @@
+{% load static %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Doctors for {{ disease|title }}</h2>
+  <div class="row">
+    {% for doctor in doctors %}
+    <div class="col-md-4 mb-4">
+      <div class="card shadow">
+        <div class="card-body">
+          <h4 class="card-title">{{ doctor.get_full_name }}</h4>
+          <p><strong>Specialty:</strong> {{ doctor.profile.specialty }}</p>
+          <p><strong>Education:</strong> {{ doctor.profile.education }}</p>
+          <p>
+            <strong>Experience:</strong> {{ doctor.profile.experience }} years
+          </p>
+          <p><strong>Surgeries:</strong> {{ doctor.profile.surgeries }}</p>
+          <p><strong>Location:</strong> {{ doctor.profile.location }}</p>
+
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <a
+              href="{% url 'login' %}?next={% url 'book_appointment' %}?doctor_id={{ doctor.id }}"
+              class="btn btn-success fw-bold"
+            >
+              Get Appointment
+            </a>
+
+            <button
+              class="btn btn-outline-success"
+              onclick="startChat('{{ doctor.id }}', '{{ doctor.get_full_name }}')"
+            >
+              Live Chat
+            </button>
+            <!--
+            <a
+              href="/video/start/{{ doctor.id }}/"
+              class="btn btn-outline-info"
+            >
+              Video Call
+            </a>
+          --></div>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-center">No doctors found for this disease.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Chat Modal -->
+<div
+  id="chat-modal"
+  class="modal"
+  tabindex="-1"
+  style="
+    display: none;
+    position: fixed;
+    top: 10%;
+    left: 30%;
+    width: 40%;
+    background: white;
+    z-index: 1000;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  "
+>
+  <h5 id="chat-doctor-name"></h5>
+  <div
+    id="chat-box"
+    style="
+      height: 200px;
+      overflow-y: scroll;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+      padding: 10px;
+    "
+  ></div>
+  <input
+    type="text"
+    id="chat-input"
+    class="form-control"
+    placeholder="Type a message"
+  />
+  <button class="btn btn-success mt-2" onclick="sendMessage()">Send</button>
+  <button class="btn btn-danger mt-2" onclick="closeChat()">Close</button>
+</div>
+
+<script>
+  let activeDoctorId = null;
+
+  function startChat(doctorId, doctorName) {
+    activeDoctorId = doctorId;
+    document.getElementById("chat-doctor-name").innerText =
+      "Chat with Dr. " + doctorName;
+    document.getElementById("chat-modal").style.display = "block";
+    document.getElementById("chat-box").innerHTML = "";
+  }
+
+  function closeChat() {
+    document.getElementById("chat-modal").style.display = "none";
+    activeDoctorId = null;
+  }
+
+  function sendMessage() {
+    const message = document.getElementById("chat-input").value.trim();
+    if (message) {
+      const chatBox = document.getElementById("chat-box");
+      chatBox.innerHTML += `<div><b>You:</b> ${message}</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+      document.getElementById("chat-input").value = "";
+
+      // Simulated response
+      setTimeout(() => {
+        chatBox.innerHTML += `<div><b>Dr:</b> Got it. Let me assist you.</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 1000);
+    }
+  }
+</script>

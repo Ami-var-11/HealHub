@@ -1,0 +1,77 @@
+<!-- signup.html -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Sign Up - HealHub</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 40px;
+        background: #f4f4f4;
+      }
+      .form-container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        max-width: 400px;
+        margin: auto;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      input,
+      button {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+      }
+      button {
+        background-color: #6ada82;
+        border: none;
+        color: white;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>Create Your Account</h2>
+      <form id="signup-form">
+        <input type="text" id="username" placeholder="Username" required />
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <button type="submit">Sign Up</button>
+      </form>
+    </div>
+
+    <script>
+      document
+        .getElementById("signup-form")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const username = document.getElementById("username").value;
+          const email = document.getElementById("email").value;
+          const password = document.getElementById("password").value;
+
+          const response = await fetch("http://127.0.0.1:8000/auth/users/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              username,
+              email,
+              password,
+              re_password: password, // 🔥 required by Djoser
+            }),
+          });
+
+          if (response.ok) {
+            alert("Signup successful! Now login.");
+            window.location.href = "/login/";
+          } else {
+            const data = await response.json();
+            console.log(data);
+            alert("Signup failed: " + JSON.stringify(data));
+          }
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login - HealHub</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    />
+
+    <!-- Optional: Style overrides for CSS variables -->
+    <style>
+      :root {
+        --darkened-bg: #f8f9fa;
+        --body-bg: #ffffff;
+        --hairline-color: #dee2e6;
+        --header-link-color: #198754;
+      }
+    </style>
+  </head>
+  <body class="login">
+    <div id="container">
+      <!-- Back Button -->
+      <div id="header" class="text-center">
+        <h1><a href="{% url 'home' %}">← Back to Home</a></h1>
+      </div>
+
+      <!-- Login Content -->
+      <div id="content">
+        <h3 class="text-center mb-4">Login to HealHub</h3>
+
+        <!-- Error Message -->
+        <div id="error-msg" class="alert alert-danger d-none"></div>
+
+        <!-- Login Form -->
+        <form id="login-form">
+          {% csrf_token %}
+          <div class="form-row mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" id="username" class="form-control" required />
+          </div>
+          <div class="form-row mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input
+              type="password"
+              id="password"
+              class="form-control"
+              required
+            />
+          </div>
+          <div class="submit-row">
+            <button type="submit" class="btn btn-success w-100">Login</button>
+          </div>
+        </form>
+
+        <!-- Sign up Link -->
+        <div class="password-reset-link mt-3 text-center">
+          Don’t have an account? <a href="{% url 'signup' %}">Sign up</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Login Script -->
+    <script>
+      document
+        .getElementById("login-form")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const username = document.getElementById("username").value;
+          const password = document.getElementById("password").value;
+
+          try {
+            const response = await fetch("/auth/jwt/create/", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ username, password }),
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+              localStorage.setItem("access_token", data.access);
+              localStorage.setItem("refresh_token", data.refresh);
+              window.location.href = "/appointments/upcoming/";
+            } else {
+              const msgBox = document.getElementById("error-msg");
+              msgBox.textContent = data.detail || "Login failed";
+              msgBox.classList.remove("d-none");
+            }
+          } catch (err) {
+            alert("Something went wrong. Please try again.");
+          }
+        });
+    </script>
+  </body>
+</html>
